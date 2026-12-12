@@ -2,7 +2,7 @@
   "id": "codegen",
   "name": "实体类代码生成 (Codegen)",
   "description": "根据表结构、列类型与中文注释一键生成 Java (MyBatis-Plus / JPA)、TypeScript (Interface / Zod)、Go、Rust、Python (Pydantic) 实体类代码",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "apiVersion": "0.1.0",
   "executable": "docklet-ext-codegen",
   "commands": [

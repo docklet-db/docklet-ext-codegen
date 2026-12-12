@@ -110,10 +110,10 @@ fn classify_type(data_type: &str) -> SemanticType {
     if base == "UUID" || base == "UNIQUEIDENTIFIER" {
         return SemanticType::Uuid;
     }
-    if base.contains("BLOB") || base == "BYTEA" || base == "RAW" || base.contains("BINARY") {
+    if base.contains("BLOB") || base == "BYTEA" || base == "RAW" || base.contains("BINARY") || base == "IMAGE" {
         return SemanticType::Bytes;
     }
-    if base.contains("TIMESTAMP") || base == "DATETIME" || base == "SMALLDATETIME" {
+    if base.contains("TIMESTAMP") || base.contains("DATETIME") {
         return SemanticType::DateTime;
     }
     if base == "DATE" {
@@ -122,7 +122,7 @@ fn classify_type(data_type: &str) -> SemanticType {
     if base == "TIME" || base.starts_with("TIME ") {
         return SemanticType::Time;
     }
-    if base == "DECIMAL" || base == "NUMERIC" || base == "MONEY" {
+    if base == "DECIMAL" || base == "NUMERIC" || base == "MONEY" || base == "SMALLMONEY" {
         return SemanticType::Decimal;
     }
     if base == "NUMBER" {
@@ -773,7 +773,7 @@ mod tests {
     }
 
     #[test]
-    fn maps_pg_mysql_sqlite_types_accurately() {
+    fn maps_pg_mysql_mssql_sqlite_types_accurately() {
         assert_eq!(classify_type("jsonb"), SemanticType::Json);
         assert_eq!(classify_type("uuid"), SemanticType::Uuid);
         assert_eq!(classify_type("tinyint(1)"), SemanticType::Bool);
@@ -781,5 +781,13 @@ mod tests {
         assert_eq!(classify_type("NUMBER(10,2)"), SemanticType::Decimal);
         assert_eq!(classify_type("NUMBER(8)"), SemanticType::Int32);
         assert_eq!(classify_type("BIGINT"), SemanticType::Int64);
+        assert_eq!(classify_type("DATETIME2(3)"), SemanticType::DateTime);
+        assert_eq!(classify_type("DATETIMEOFFSET"), SemanticType::DateTime);
+        assert_eq!(classify_type("UNIQUEIDENTIFIER"), SemanticType::Uuid);
+        assert_eq!(classify_type("BIT"), SemanticType::Bool);
+        assert_eq!(classify_type("SMALLMONEY"), SemanticType::Decimal);
+        assert_eq!(classify_type("NVARCHAR(100)"), SemanticType::String);
+        assert_eq!(classify_type("VARBINARY(MAX)"), SemanticType::Bytes);
+        assert_eq!(classify_type("IMAGE"), SemanticType::Bytes);
     }
 }

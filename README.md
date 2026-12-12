@@ -12,7 +12,7 @@
   - **Go Struct**（含 `json` 与 `db` 结构体标签与可空指针）
   - **Rust Struct**（`serde::Serialize` / `Deserialize` + `Option<T>` + `#[serde(rename)]`）
   - **Python (Pydantic v2)**（`BaseModel` + `Field` 注释与 `Optional[T]`）
-- **四方言精确类型映射**：自动识别 Oracle `NUMBER(p,s)` / `VARCHAR2` / `CLOB` / `BLOB`、PostgreSQL `uuid` / `jsonb` / `timestamptz`、MySQL `tinyint(1)` / `decimal` / `datetime` 与 SQLite 列类型，完整保留可空性、主键标注与中文注释。
+- **五方言精确类型映射**：自动识别 Oracle `NUMBER(p,s)` / `VARCHAR2` / `CLOB` / `BLOB`、PostgreSQL `uuid` / `jsonb` / `timestamptz`、MySQL `tinyint(1)` / `decimal` / `datetime`、SQL Server `uniqueidentifier` / `datetime2` / `datetimeoffset` / `bit` / `money` / `smallmoney` / `varbinary(max)` 与 SQLite 列类型，完整保留可空性、主键标注与中文注释。
 - **支持一键复制与源码文件导出**：支持开关字段驼峰命名与注释保留，直接导出 `.java` / `.ts` / `.go` / `.rs` / `.py` 文件。
 
 ## 安装
