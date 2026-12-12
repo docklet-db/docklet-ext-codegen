@@ -1,0 +1,6 @@
+/target
+/dist
+/packages
+.DS_Store
+*.swp
+extension.json

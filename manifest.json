@@ -1,0 +1,48 @@
+{
+  "id": "codegen",
+  "name": "实体类代码生成 (Codegen)",
+  "description": "根据表结构、列类型与中文注释一键生成 Java (MyBatis-Plus / JPA)、TypeScript (Interface / Zod)、Go、Rust、Python (Pydantic) 实体类代码",
+  "version": "0.1.0",
+  "apiVersion": "0.1.0",
+  "executable": "docklet-ext-codegen",
+  "commands": [
+    {
+      "id": "generate-model",
+      "label": "生成实体类代码…",
+      "description": "按当前表的列类型、可空性与注释生成常用后端/前端实体代码",
+      "slot": "table",
+      "display": "dialog",
+      "inputs": ["tableMetadata"],
+      "options": [
+        {
+          "key": "target",
+          "label": "目标语言与框架",
+          "type": "select",
+          "default": "java-mybatis",
+          "choices": [
+            { "value": "java-mybatis", "label": "Java (MyBatis-Plus + Lombok)" },
+            { "value": "java-jpa", "label": "Java (JPA + Lombok)" },
+            { "value": "typescript", "label": "TypeScript Interface" },
+            { "value": "typescript-zod", "label": "TypeScript + Zod Schema" },
+            { "value": "go", "label": "Go Struct (json / db)" },
+            { "value": "rust", "label": "Rust Struct (serde)" },
+            { "value": "python-pydantic", "label": "Python (Pydantic v2)" }
+          ]
+        },
+        {
+          "key": "camelCase",
+          "label": "字段名转为驼峰命名",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "includeComments",
+          "label": "保留字段与表注释",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "settings": []
+}
