@@ -1,6 +1,6 @@
 # docklet-ext-codegen
 
-[Docklet](https://github.com/SliverKeigo/docklet-app) 的可选 **实体类代码生成（Codegen）** 扩展（纯 Rust 实现，零运行期依赖，单文件 < 500 KB）。预编译发布覆盖 macOS（`arm64` / `x64`）、Linux（`x64`）与 Windows（`x64`）。
+[Docklet](https://github.com/docklet-db/docklet-app) 的可选 **实体类代码生成（Codegen）** 扩展（纯 Rust 实现，零运行期依赖，单文件 < 500 KB）。预编译发布覆盖 macOS（`arm64` / `x64`）、Linux（`x64`）与 Windows（`x64`）。
 
 ## 功能特性
 
